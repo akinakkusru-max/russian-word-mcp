@@ -1,5 +1,7 @@
 # russian-word-mcp
 
+[![russian-word-mcp MCP server](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp)
+
 **Give your AI assistant reliable Russian word stress, inflection tables and dictionary lookup.**
 
 Language models often put the stress on the wrong syllable in Russian, and they rarely say when a word's stress depends on its meaning. This [MCP](https://modelcontextprotocol.io) server answers from a dictionary of about 59,000 words and 567,000 inflected forms instead of from the model's memory.
@@ -19,6 +21,8 @@ Ambiguous (choose by context; options listed most common word first):
 ```
 
 ## Use it
+
+Try it first on [Glama](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp): browse the server's tools, check its quality score, or test it online with the [MCP Inspector](https://glama.ai/mcp/inspector).
 
 Claude Code:
 
