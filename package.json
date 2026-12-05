@@ -1,0 +1,26 @@
+{
+  "name": "russian-word-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that gives AI assistants reliable Russian word stress, inflection tables and lemma lookup, built on the open OpenRussian dictionary.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "russian-word-mcp": "bin/russian-word-mcp.mjs" },
+  "files": ["bin", "src", "data", "README.md", "LICENSE", "DATA_LICENSE.md"],
+  "scripts": {
+    "build:dict": "tsx scripts/build-dict.ts",
+    "start": "tsx src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

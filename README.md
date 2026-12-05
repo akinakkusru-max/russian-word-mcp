@@ -1,0 +1,71 @@
+# russian-word-mcp
+
+**Give your AI assistant reliable Russian word stress, inflection tables and dictionary lookup.**
+
+Language models often put the stress on the wrong syllable in Russian, and they rarely say when a word's stress depends on its meaning. This [MCP](https://modelcontextprotocol.io) server answers from a dictionary of about 59,000 words and 567,000 inflected forms instead of from the model's memory.
+
+| Tool | What it does |
+|---|---|
+| `stress_text` | Adds stress marks and restores ё in any Russian text. Words whose stress depends on meaning or case are **left unmarked and listed with every option**, most common first, so the assistant picks by context instead of guessing. |
+| `word_info` | Looks up a word in any form (`людьми` finds `челове́к`, plural instrumental) and returns part of speech, English translation, gender or aspect and aspect partner, and the full stressed inflection table. |
+
+```
+stress_text("Это старый замок. Я думаю, что он хороший человек.")
+
+Э́то ста́рый замок. Я ду́маю, что он хоро́ший челове́к.
+
+Ambiguous (choose by context; options listed most common word first):
+- замок: за́мок [за́мок (noun: sg_nom, sg_acc): castle] | замо́к [замо́к (noun: sg_nom, sg_acc): lock]
+```
+
+## Use it
+
+Claude Code:
+
+```bash
+claude mcp add russian-word -- npx -y github:akinakkusru-max/russian-word-mcp
+```
+
+Claude Desktop or any MCP client (add to its config file):
+
+```json
+{
+  "mcpServers": {
+    "russian-word": { "command": "npx", "args": ["-y", "github:akinakkusru-max/russian-word-mcp"] }
+  }
+}
+```
+
+Runs locally, offline, no API key. First start downloads the package; the dictionary loads in about half a second.
+
+## How good is it?
+
+- **Coverage:** on a plain A2-level paragraph (59 words), 56 were stressed or needed no mark, 2 were listed as ambiguous (`недалеко` has two accepted stresses; `парке` has a rare homograph), and 1 was unknown (the name `Анна`; personal names are not in the dictionary). This number is locked by a test.
+- **Homographs are never guessed:** `замок` (castle / lock), `руки` (genitive singular / nominative plural), `стоит` (stands / costs), `писала` and others come back as options.
+- **Accuracy is the dictionary's accuracy.** OpenRussian is built from Wiktionary plus user corrections; its authors note it is not free of flaws. The build drops cells it cannot parse (65 of several hundred thousand) rather than repair them by guesswork.
+- Tests start the real server over stdio and call it like an AI app does. Disabling the homograph rule on purpose makes 5 tests fail.
+
+## Develop
+
+```bash
+npm install
+npm test               # 29 tests
+npm start              # run the server on stdio
+```
+
+Rebuild the dictionary from source:
+
+```bash
+sh scripts/fetch-raw.sh && npm run build:dict
+```
+
+## Licenses
+
+- Code: MIT (`LICENSE`).
+- Dictionary data (`data/dictionary.json.gz`): **CC BY-SA 4.0**, from [OpenRussian.org](https://en.openrussian.org) via [github.com/Badestrand/russian-dictionary](https://github.com/Badestrand/russian-dictionary). See `DATA_LICENSE.md`.
+
+---
+
+### Türkçe özet
+
+Yapay zekâ asistanlarına Rusça kelime vurgusu, çekim tablosu ve sözlük bilgisi veren bir MCP sunucusu. Açık lisanslı OpenRussian sözlüğünü (yaklaşık 59.000 kelime) kullanır, bilgisayarında internetsiz ve ücretsiz çalışır. Anlamına göre vurgusu değişen kelimeleri (замок: kale / kilit) tahmin etmez; seçenekleri en yaygın olandan başlayarak listeler.
