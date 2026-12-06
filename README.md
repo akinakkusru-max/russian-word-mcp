@@ -6,6 +6,8 @@
 
 Language models often put the stress on the wrong syllable in Russian, and they rarely say when a word's stress depends on its meaning. This [MCP](https://modelcontextprotocol.io) server answers from a dictionary of about 59,000 words and 567,000 inflected forms instead of from the model's memory.
 
+![The server adds stress marks to a sentence, lists both meanings of замок, and declines человек](docs/demo.gif)
+
 | Tool | What it does |
 |---|---|
 | `stress_text` | Adds stress marks and restores ё in any Russian text. Words whose stress depends on meaning or case are **left unmarked and listed with every option**, most common first, so the assistant picks by context instead of guessing. |
@@ -73,6 +75,7 @@ Runs locally, offline, no API key. First start downloads the package; the dictio
 npm install
 npm test               # 42 tests
 npm start              # run the server on stdio
+npm run demo           # call the tools like an AI app (the GIF above)
 ```
 
 Rebuild the dictionary from source:
