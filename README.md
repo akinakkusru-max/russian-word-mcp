@@ -1,6 +1,6 @@
 # russian-word-mcp
 
-[![russian-word-mcp MCP server](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp)
+[![npm](https://img.shields.io/npm/v/russian-word-mcp)](https://www.npmjs.com/package/russian-word-mcp) [![russian-word-mcp MCP server](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp)
 
 **Give your AI assistant reliable Russian word stress, inflection tables and dictionary lookup.**
 
@@ -45,7 +45,7 @@ Try it first on [Glama](https://glama.ai/mcp/servers/akinakkusru-max/russian-wor
 Claude Code:
 
 ```bash
-claude mcp add russian-word -- npx -y github:akinakkusru-max/russian-word-mcp
+claude mcp add russian-word -- npx -y russian-word-mcp
 ```
 
 Claude Desktop or any MCP client (add to its config file):
@@ -53,7 +53,7 @@ Claude Desktop or any MCP client (add to its config file):
 ```json
 {
   "mcpServers": {
-    "russian-word": { "command": "npx", "args": ["-y", "github:akinakkusru-max/russian-word-mcp"] }
+    "russian-word": { "command": "npx", "args": ["-y", "russian-word-mcp"] }
   }
 }
 ```
