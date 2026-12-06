@@ -10,6 +10,7 @@ Language models often put the stress on the wrong syllable in Russian, and they 
 |---|---|
 | `stress_text` | Adds stress marks and restores ё in any Russian text. Words whose stress depends on meaning or case are **left unmarked and listed with every option**, most common first, so the assistant picks by context instead of guessing. |
 | `word_info` | Looks up a word in any form (`людьми` finds `челове́к`, plural instrumental) and returns part of speech, English translation, gender or aspect and aspect partner, and the full stressed inflection table. |
+| `inflect` | Declines or conjugates a word given in any form. Without `form` it returns readable tables (nouns by case and number, verbs by person with past and imperative, adjectives by case and gender with short forms). With `form` it returns just that form: `inflect("книгами", form: "pl_gen")` gives `кни́г`. |
 
 ```
 stress_text("Это старый замок. Я думаю, что он хороший человек.")
@@ -19,6 +20,23 @@ stress_text("Это старый замок. Я думаю, что он хоро
 Ambiguous (choose by context; options listed most common word first):
 - замок: за́мок [за́мок (noun: sg_nom, sg_acc): castle] | замо́к [замо́к (noun: sg_nom, sg_acc): lock]
 ```
+
+```
+inflect("людей")
+
+**челове́к** (noun, masculine, animate): person, people; man
+
+| Case | Singular | Plural |
+| --- | --- | --- |
+| nominative | челове́к | лю́ди |
+| genitive | челове́ка | люде́й |
+| dative | челове́ку | лю́дям |
+| accusative | челове́ка | люде́й |
+| instrumental | челове́ком | людьми́ |
+| prepositional | челове́ке | лю́дях |
+```
+
+Verb tables say **Present** for imperfective verbs and **Future** for perfective ones, since the same personal forms mean the future for perfective verbs (`прочита́ю` = I will read).
 
 ## Use it
 
@@ -47,13 +65,13 @@ Runs locally, offline, no API key. First start downloads the package; the dictio
 - **Coverage:** on a plain A2-level paragraph (59 words), 56 were stressed or needed no mark, 2 were listed as ambiguous (`недалеко` has two accepted stresses; `парке` has a rare homograph), and 1 was unknown (the name `Анна`; personal names are not in the dictionary). This number is locked by a test.
 - **Homographs are never guessed:** `замок` (castle / lock), `руки` (genitive singular / nominative plural), `стоит` (stands / costs), `писала` and others come back as options.
 - **Accuracy is the dictionary's accuracy.** OpenRussian is built from Wiktionary plus user corrections; its authors note it is not free of flaws. The build drops cells it cannot parse (65 of several hundred thousand) rather than repair them by guesswork.
-- Tests start the real server over stdio and call it like an AI app does. Disabling the homograph rule on purpose makes 5 tests fail.
+- Tests start the real server over stdio and call it like an AI app does. Disabling the homograph rule on purpose makes 5 tests fail; swapping the present/future rule or dropping the form check in `inflect` makes the inflection tests fail too.
 
 ## Develop
 
 ```bash
 npm install
-npm test               # 29 tests
+npm test               # 42 tests
 npm start              # run the server on stdio
 ```
 
@@ -72,4 +90,4 @@ sh scripts/fetch-raw.sh && npm run build:dict
 
 ### Türkçe özet
 
-Yapay zekâ asistanlarına Rusça kelime vurgusu, çekim tablosu ve sözlük bilgisi veren bir MCP sunucusu. Açık lisanslı OpenRussian sözlüğünü (yaklaşık 59.000 kelime) kullanır, bilgisayarında internetsiz ve ücretsiz çalışır. Anlamına göre vurgusu değişen kelimeleri (замок: kale / kilit) tahmin etmez; seçenekleri en yaygın olandan başlayarak listeler.
+Yapay zekâ asistanlarına Rusça kelime vurgusu, okunur çekim tabloları (`inflect`: isim hâlleri, fiil çekimi, sıfat çekimi) ve sözlük bilgisi veren bir MCP sunucusu. Açık lisanslı OpenRussian sözlüğünü (yaklaşık 59.000 kelime) kullanır, bilgisayarında internetsiz ve ücretsiz çalışır. Anlamına göre vurgusu değişen kelimeleri (замок: kale / kilit) tahmin etmez; seçenekleri en yaygın olandan başlayarak listeler.

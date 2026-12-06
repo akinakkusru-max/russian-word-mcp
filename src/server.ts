@@ -2,10 +2,11 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { Dictionary, stressText, wordInfo } from './dictionary.js';
+import { FORM_TAGS, inflect, inflectionTable } from './inflect.js';
 
 const dict = Dictionary.load();
 
-const server = new McpServer({ name: 'russian-word-mcp', version: '0.1.0' });
+const server = new McpServer({ name: 'russian-word-mcp', version: '0.2.0' });
 
 server.registerTool(
   'stress_text',
@@ -49,6 +50,35 @@ server.registerTool(
       return { content: [{ type: 'text', text: `"${word}" is not in the dictionary.` }] };
     }
     return { content: [{ type: 'text', text: JSON.stringify(r, null, 2) }] };
+  },
+);
+
+server.registerTool(
+  'inflect',
+  {
+    title: 'Decline or conjugate a Russian word',
+    description:
+      'Takes a Russian word in any form. Without `form`, returns readable stressed tables: nouns by case and number, ' +
+      'verbs by person (present for imperfective, future for perfective) with past and imperative, adjectives by case ' +
+      'and gender with short forms. With `form`, returns just that form, for example word "книгами" + form "pl_gen" ' +
+      'gives кни́г. Tags: sg_/pl_ + nom|gen|dat|acc|inst|prep (nouns); presfut_sg1..pl3, past_m|f|n|pl, ' +
+      'imperative_sg|pl (verbs); decl_m|f|n|pl_ + case, short_m|f|n|pl, comparative, superlative (adjectives).',
+    inputSchema: {
+      word: z.string().min(1).max(100).describe('One Russian word, any form'),
+      form: z.enum(FORM_TAGS).optional().describe('Return only this form, e.g. pl_gen, past_f, decl_f_acc'),
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  async ({ word, form }) => {
+    const w = word.trim();
+    if (form) {
+      const r = inflect(dict, w, form);
+      const text = r.length
+        ? r.map((x) => `${x.lemma} (${x.pos}), ${form}: ${x.forms.join(', ')}`).join('\n')
+        : `No ${form} form found for "${w}" (unknown word, or the form does not fit its part of speech).`;
+      return { content: [{ type: 'text', text }] };
+    }
+    return { content: [{ type: 'text', text: inflectionTable(dict, w) ?? `"${w}" is not in the dictionary.` }] };
   },
 );
 
