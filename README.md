@@ -6,7 +6,7 @@
 
 Language models often put the stress on the wrong syllable in Russian, and they rarely say when a word's stress depends on its meaning. This [MCP](https://modelcontextprotocol.io) server answers from a dictionary of about 59,000 words and 567,000 inflected forms instead of from the model's memory.
 
-![The server adds stress marks to a sentence, lists both meanings of замок, and declines человек](docs/demo.gif)
+![The server adds stress marks to a sentence, lists both meanings of замок, and declines человек](https://raw.githubusercontent.com/akinakkusru-max/russian-word-mcp/main/docs/demo.gif)
 
 | Tool | What it does |
 |---|---|
