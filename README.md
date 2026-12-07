@@ -1,6 +1,6 @@
 # russian-word-mcp
 
-[![npm](https://img.shields.io/npm/v/russian-word-mcp)](https://www.npmjs.com/package/russian-word-mcp) [![russian-word-mcp MCP server](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp)
+[![CI](https://github.com/akinakkusru-max/russian-word-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/akinakkusru-max/russian-word-mcp/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/russian-word-mcp)](https://www.npmjs.com/package/russian-word-mcp) [![russian-word-mcp MCP server](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akinakkusru-max/russian-word-mcp)
 
 **Give your AI assistant reliable Russian word stress, inflection tables and dictionary lookup.**
 
