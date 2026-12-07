@@ -55,6 +55,13 @@ export function fromApostrophe(raw: string): string {
 }
 
 const VALID = /^[а-яё́]+(?:[- ][а-яё́]+)*$/i;
+/** A stress mark that does not follow a vowel: the source put it on the wrong letter. */
+const MISPLACED = new RegExp(`(^|[^${VOWELS}])${STRESS}`);
+/** Latin letters that look the same as Cyrillic ones; the source mixes them in by mistake. */
+const LOOKALIKE: Record<string, string> = {
+  a: 'а', c: 'с', e: 'е', o: 'о', p: 'р', x: 'х', y: 'у',
+  A: 'А', B: 'В', C: 'С', E: 'Е', H: 'Н', K: 'К', M: 'М', O: 'О', P: 'Р', T: 'Т', X: 'Х',
+};
 
 /**
  * Split one dictionary cell into clean variants. Cells may hold several forms
@@ -68,8 +75,8 @@ export function cellVariants(cell: string): string[] {
   for (let part of cell.split(/\/\/|[,;/]/)) {
     part = part.replace(/[()*]/g, '').trim();
     if (!part || part === '—') continue;
-    const word = fromApostrophe(part);
-    if (!VALID.test(word)) continue;
+    const word = fromApostrophe(part.replace(/[A-Za-z]/g, (ch) => LOOKALIKE[ch] ?? ch));
+    if (!VALID.test(word) || MISPLACED.test(word)) continue;
     const marks = [...word].filter((c) => c === STRESS).length;
     if (marks > 1 && !/[- ]/.test(word)) {
       const plain = [...word];

@@ -32,6 +32,20 @@ describe('cellVariants (OpenRussian notation)', () => {
     expect(cellVariants('серёг=>')).toEqual([]);
   });
 
+  it('drops a form whose stress mark follows a consonant (a typo in the source)', () => {
+    // OpenRussian has "такс'ист": the mark sits on с, so the stressed vowel is unknown.
+    expect(cellVariants("такс'ист")).toEqual([]);
+    expect(cellVariants("такс'ист, такси'ст")).toEqual([`такси${STRESS}ст`]);
+  });
+
+  it('repairs Latin letters that look like Cyrillic ones', () => {
+    // "киcлы'" uses a Latin c; the word is otherwise fine, so it is kept.
+    expect(cellVariants("киcлы'")).toEqual([`кислы${STRESS}`]);
+    expect(cellVariants("цини'чeн")).toEqual([`цини${STRESS}чен`]);
+    // A Latin letter with no Cyrillic twin is junk and is dropped.
+    expect(cellVariants("де'йствующt")).toEqual([]);
+  });
+
   it('turns a double-stressed single word into two variants', () => {
     expect(cellVariants("фро'нта'").map(stressPositions)).toEqual([[2], [5]]);
   });
