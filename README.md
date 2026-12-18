@@ -62,18 +62,20 @@ Claude Desktop or any MCP client (add to its config file):
 
 Runs locally, offline, no API key. First start downloads the package; the dictionary loads in about half a second.
 
+Built on the v2 [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk). The server speaks both the [2026-07-28 protocol revision](https://modelcontextprotocol.io/specification/2026-07-28) (`server/discover`) and the 2025 `initialize` handshake, so older and newer clients connect alike.
+
 ## How good is it?
 
 - **Coverage:** on a plain A2-level paragraph (59 words), 56 were stressed or needed no mark, 2 were listed as ambiguous (`недалеко` has two accepted stresses; `парке` has a rare homograph), and 1 was unknown (the name `Анна`; personal names are not in the dictionary). This number is locked by a test.
 - **Homographs are never guessed:** `замок` (castle / lock), `руки` (genitive singular / nominative plural), `стоит` (stands / costs), `писала` and others come back as options.
 - **Accuracy is the dictionary's accuracy.** OpenRussian is built from Wiktionary plus user corrections; its authors note it is not free of flaws. The build drops cells it cannot parse (65 of several hundred thousand) rather than repair them by guesswork.
-- Tests start the real server over stdio and call it like an AI app does. Disabling the homograph rule on purpose makes 5 tests fail; swapping the present/future rule or dropping the form check in `inflect` makes the inflection tests fail too.
+- Tests start the real server over stdio and call it like an AI app does, once as a 2025-era client and once as a client pinned to the 2026-07-28 revision. Disabling the homograph rule on purpose makes 7 tests fail; swapping the present/future rule or dropping the form check in `inflect` makes the inflection tests fail too.
 
 ## Develop
 
 ```bash
 npm install
-npm test               # 42 tests
+npm test               # 51 tests
 npm start              # run the server on stdio
 npm run demo           # call the tools like an AI app (the GIF above)
 ```

@@ -1,8 +1,8 @@
 // Start the real server over stdio, call its tools like an AI app does, and print
 // each call followed by the server's answer. Used to record the README demo.
 // Run: npm run demo
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const type = async (s) => {
